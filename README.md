@@ -34,7 +34,7 @@ the end with A–Z replaced by 10–35 gives a number ≡ 1 (mod 97).
 ## Run it
 
 ```sh
-printf 'GB82 WEST 1234 5698 7654 32\nDE89 3704 0044 0532 0130 01\n12345\n' | node main.mjs
+printf 'GB82 WEST 1234 5698 7654 32\nDE89 3704 0044 0532 0130 01\n12345\n' | node main.ts
 # GB VALID
 # DE INVALID
 # XX INVALID
@@ -43,7 +43,7 @@ printf 'GB82 WEST 1234 5698 7654 32\nDE89 3704 0044 0532 0130 01\n12345\n' | nod
 ## Repo layout
 
 ```
-main.mjs              # entrypoint the grader runs (Node), /input -> /output
+main.ts               # entrypoint the grader runs (Node), /input -> /output
 README.md             # this file (make.fun badges above)
 LICENSE               # MIT
 .makefun/owner.json   # wallet claim file
