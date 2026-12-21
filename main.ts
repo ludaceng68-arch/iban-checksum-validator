@@ -1,18 +1,10 @@
-import * as fs from 'node:fs';
-const NL=String.fromCharCode(10),CR=String.fromCharCode(13);
-const isU=(c:number)=>c>=65&&c<=90,isD=(c:number)=>c>=48&&c<=57;
-const check=(l:string)=>{
-let s=(l.endsWith(CR)?l.slice(0,-1):l).split(' ').join('').toUpperCase();
-const a=isU(s.charCodeAt(0)),b=isU(s.charCodeAt(1)),cc=a&&b?s.slice(0,2):'XX';
-let ok=a&&b&&isD(s.charCodeAt(2))&&isD(s.charCodeAt(3))&&s.length>14&&s.length<35;
-let rem=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt((i+4)%s.length);
-if(isD(c))rem=(rem*10+c-48)%97;else if(isU(c))rem=(rem*100+c-55)%97;else ok=false;}
-return cc+(ok&&rem===1?' VALID':' INVALID');};
-const run=(t:string)=>{const a=t.split(NL);if(!a[a.length-1])a.pop();
-return a.length?a.map(check).join(NL)+NL:'';};
-const g=fs.existsSync('/input')?fs.readdirSync('/input'):[];
-const ins=g.filter(x=>x.endsWith('.in')).sort();
-ins.length?(fs.mkdirSync('/output',{recursive:true}),ins.forEach(x=>
-fs.writeFileSync('/output/'+x.slice(0,-3)+'.out',
-run(fs.readFileSync('/input/'+x,'utf8'))))):process.stdout.write(
-run(fs.readFileSync(0,'utf8')));
+import f from'fs';let N=String.fromCharCode(10),U=c=>c>64&&c<91,D=c=>
+c>47&&c<58,I='/input/',O='/output/',a,t,i,c,x,C=l=>{let s=l.replace(
+/ /g,'').toUpperCase(),n=s.length,k=i=>s.charCodeAt(i),r=0,v=U(k(0))
+&&U(k(1)),o=v&&D(k(2))&&D(k(3));n-=k(n-1)==13;for(i=4;i<n+4;i++)c=k(i
+%n),r=(D(c)?r*10+c-48:U(c)?r*100+c-55:o=0)%97;return(v?s[0]+s[1]:'XX'
+)+(o&&n>14&&n<35&&r==1?' VALID':' INVALID')},R=t=>(a=t.split(N),a.at(
+-1)||a.pop(),a.length?a.map(C).join(N)+N:t),g=f.existsSync(I)?f.
+readdirSync(I).filter(x=>x.endsWith('.in')):[];g[0]?f.mkdirSync(O,{
+recursive:true}):g.push(0);for(x of g)t=R(''+f.readFileSync(x?I+x:0))
+,x?f.writeFileSync(O+x.slice(0,-3)+'.out',t):process.stdout.write(t)
